@@ -3,11 +3,18 @@ import { createRoot } from 'react-dom/client';
 import { ArrowRight, MapPin, Phone, Clock3, Sparkles, Star } from 'lucide-react';
 import './styles.css';
 
+const images = {
+  hero: 'https://images.unsplash.com/photo-1768675142660-949249bcd484?auto=format&fit=crop&fm=jpg&q=85&w=2400',
+  coffee: 'https://images.unsplash.com/photo-1763647872237-c76e660cf38b?auto=format&fit=crop&fm=jpg&q=85&w=1800',
+  pastries: 'https://images.unsplash.com/photo-1763683944413-731050054d3a?auto=format&fit=crop&fm=jpg&q=85&w=1800',
+  matcha: 'https://images.unsplash.com/photo-1758634553966-09a34168cc12?auto=format&fit=crop&fm=jpg&q=85&w=1800',
+};
+
 const menu = [
-  { title: 'Coffee', text: 'Coffee favourites and iced drinks for your morning stop.', icon: '☕' },
-  { title: 'Matcha', text: 'Creamy matcha drinks for a slower, greener kind of pick-me-up.', icon: '🍵' },
-  { title: 'Açai + Smoothies', text: 'Colourful bowls and refreshing blends made for feel-good breaks.', icon: '🫐' },
-  { title: 'Cakes + Bakes', text: 'Fresh treats, cakes and bakery favourites for everyday moments and celebrations.', icon: '🍰' },
+  { title: 'Coffee', text: 'Coffee favourites and iced drinks for your morning stop.', icon: '☕', image: images.coffee },
+  { title: 'Matcha', text: 'Creamy matcha drinks for a slower, greener kind of pick-me-up.', icon: '🍵', image: images.matcha },
+  { title: 'Açai + Smoothies', text: 'Colourful bowls and refreshing blends made for feel-good breaks.', icon: '🫐', image: images.pastries },
+  { title: 'Cakes + Bakes', text: 'Fresh treats, cakes and bakery favourites for everyday moments and celebrations.', icon: '🍰', image: images.pastries },
 ];
 
 const breadCards = [
@@ -50,7 +57,10 @@ function App() {
             <div className="hero-actions"><a className="button button-dark" href="#menu">Explore the menu <ArrowRight size={18} /></a><a className="text-link" href="#visit">Find us in Bridlington</a></div>
             <div className="hero-meta"><span><MapPin size={16} /> 17 Hilderthorpe Road, Bridlington</span><span><Clock3 size={16} /> Mon–Sat 6am–4pm · Sun 8am–3pm</span></div>
           </div>
-          <div className="hero-art" aria-label="Brew & Bake bakery feature image placeholder"><div className="image-placeholder main-photo">Brew & Bake<br /><small>signature bakes + coffee</small></div><div className="stamp">MADE<br />WITH<br />LOVE</div></div>
+          <div className="hero-art">
+            <div className="photo-frame main-photo"><img src={images.hero} alt="Coffee and freshly baked pastry" /></div>
+            <div className="stamp">BREW<br />+<br />BAKE</div>
+          </div>
         </section>
 
         <section className="proof-strip">
@@ -60,7 +70,7 @@ function App() {
 
         <section id="menu" className="section menu-section">
           <div className="section-heading"><p className="eyebrow">WHAT'S ON THE COUNTER</p><h2>Something for every kind of craving.</h2><p>From your first coffee to an afternoon treat, find something worth coming back for.</p></div>
-          <div className="menu-grid">{menu.map((item) => <article className="menu-card" key={item.title}><div className="menu-icon">{item.icon}</div><h3>{item.title}</h3><p>{item.text}</p><a href="#contact">Ask about today's options <ArrowRight size={15} /></a></article>)}</div>
+          <div className="menu-grid">{menu.map((item) => <article className="menu-card" key={item.title}><div className="menu-image"><img src={item.image} alt="" /></div><div className="menu-icon">{item.icon}</div><h3>{item.title}</h3><p>{item.text}</p><a href="#contact">Ask about today's options <ArrowRight size={15} /></a></article>)}</div>
         </section>
 
         <section id="world" className="world section-dark">
@@ -69,7 +79,7 @@ function App() {
         </section>
 
         <section id="about" className="split section">
-          <div className="image-placeholder story-photo">THE STORY<br /><small>from the bakehouse</small></div>
+          <div className="photo-frame story-photo"><img src={images.pastries} alt="Fresh pastries and coffee on a cafe table" /></div>
           <div className="split-copy"><p className="eyebrow">BREW + BAKE</p><h2>A little more than a coffee stop.</h2><p>Brew & Bake brings together a bakehouse feel with coffee, matcha, frappes, açai and smoothie bowls, cakes and breads inspired by around the world.</p><p>Whether you're grabbing something on the go or settling in for a treat, the menu is built around good things made to be enjoyed.</p><a className="text-link" href="#contact">Ask about cakes & celebrations <ArrowRight size={17} /></a></div>
         </section>
 
