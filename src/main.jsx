@@ -1,6 +1,6 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import { ArrowRight, Instagram, MapPin, Phone, Clock3, Sparkles } from 'lucide-react';
+import { ArrowRight, Instagram, MapPin, Phone, Clock3, Sparkles, Star } from 'lucide-react';
 import './styles.css';
 
 const menu = [
@@ -42,25 +42,35 @@ function App() {
           </div>
           <div className="hero-art" aria-label="Brew & Bake bakery feature image placeholder"><div className="image-placeholder main-photo">Brew & Bake<br /><small>signature bakes + coffee</small></div><div className="stamp">MADE<br />WITH<br />LOVE</div></div>
         </section>
+
+        <section className="proof-strip">
+          <div className="proof-rating"><span className="stars"><Star size={15} fill="currentColor" /> <Star size={15} fill="currentColor" /> <Star size={15} fill="currentColor" /> <Star size={15} fill="currentColor" /> <Star size={15} fill="currentColor" /></span><strong>5.0</strong><span>Google rating</span></div>
+          <span className="proof-divider">·</span><span>27 reviews</span><span className="proof-divider">·</span><span>Open 7 days</span>
+        </section>
+
         <section id="menu" className="section menu-section">
           <div className="section-heading"><p className="eyebrow">WHAT'S ON THE COUNTER</p><h2>Something for every kind of craving.</h2><p>From your first coffee to an afternoon treat, find something worth coming back for.</p></div>
           <div className="menu-grid">{menu.map((item) => <article className="menu-card" key={item.title}><div className="menu-icon">{item.icon}</div><h3>{item.title}</h3><p>{item.text}</p><a href="#contact">Ask about today's options <ArrowRight size={15} /></a></article>)}</div>
         </section>
+
         <section id="world" className="world section-dark">
           <div className="world-copy"><p className="eyebrow light">BREADS OF THE WORLD</p><h2>A little taste of somewhere else.</h2><p>One of Brew & Bake's standout ideas: breads inspired by bakery counters from around the world, brought together in Bridlington.</p><a className="button button-light" href="#contact">Ask about today's bakes <ArrowRight size={17} /></a></div>
           <div className="bread-grid">{breadCards.map(([flag, country, desc]) => <div className="bread-card" key={country}><span>{flag}</span><h3>{country}</h3><p>{desc}</p></div>)}</div>
         </section>
+
         <section id="about" className="split section">
           <div className="image-placeholder story-photo">THE STORY<br /><small>from the bakehouse</small></div>
           <div className="split-copy"><p className="eyebrow">BREW + BAKE</p><h2>A little more than a coffee stop.</h2><p>Brew & Bake brings together a bakehouse feel with coffee, matcha, frappes, açai and smoothie bowls, cakes and breads inspired by around the world.</p><p>Whether you're grabbing something on the go or settling in for a treat, the menu is built around good things made to be enjoyed.</p><a className="text-link" href="#contact">Ask about cakes & celebrations <ArrowRight size={17} /></a></div>
         </section>
+
         <section id="contact" className="enquiry section">
-          <div><p className="eyebrow">CAKES + CELEBRATIONS</p><h2>Planning something worth a slice?</h2><p>Tell Brew & Bake what you're celebrating and what you have in mind. This form is designed to turn cake interest into a straightforward enquiry.</p></div>
-          <form className="enquiry-form" onSubmit={(e) => e.preventDefault()}><input aria-label="Name" placeholder="Your name" /><input aria-label="Email" type="email" placeholder="Email address" /><textarea aria-label="Enquiry" rows="4" placeholder="Tell us what you have in mind..."></textarea><button className="button button-dark" type="submit">Send enquiry <ArrowRight size={17} /></button></form>
+          <div><p className="eyebrow">CAKES + CELEBRATIONS</p><h2>Planning something worth a slice?</h2><p>Tell Brew & Bake what you're celebrating and what you have in mind. This form is designed to turn cake interest into a straightforward enquiry.</p><a className="text-link" href="tel:+447949312193">Prefer to talk? Call 07949 312193 <ArrowRight size={17} /></a></div>
+          <form className="enquiry-form" onSubmit={(e) => e.preventDefault()}><input aria-label="Name" placeholder="Your name" required /><input aria-label="Email" type="email" placeholder="Email address" required /><textarea aria-label="Enquiry" rows="4" placeholder="Tell us what you have in mind..."></textarea><button className="button button-dark" type="submit">Send enquiry <ArrowRight size={17} /></button><small>Demo enquiry form · connect to the business inbox before launch.</small></form>
         </section>
+
         <section id="visit" className="visit section-dark">
           <div><p className="eyebrow light">COME SAY HELLO</p><h2>17 Hilderthorpe Road,<br />Bridlington YO15 3AY</h2><div className="visit-links"><span><MapPin size={17} /> East Yorkshire</span><a href="tel:+447949312193"><Phone size={17} /> 07949 312193</a></div><div className="hours"><div className="hours-title"><Clock3 size={17} /> Opening hours</div>{hours.map(([day, time]) => <div className="hours-row" key={day}><span>{day}</span><span>{time}</span></div>)}</div></div>
-          <div className="visit-card"><div className="map-placeholder">17 HILDERTHORPE ROAD<br />BRIDLINGTON</div><div className="social-row"><a href="https://www.instagram.com/brewandbakebrid" target="_blank" rel="noreferrer"><Instagram size={17} /> @brewandbakebrid</a><span>Follow for today's bakes</span></div></div>
+          <div className="visit-card"><a className="map-placeholder" href="https://www.google.com/maps/search/?api=1&query=17+Hilderthorpe+Road%2C+Bridlington%2C+YO15+3AY" target="_blank" rel="noreferrer">17 HILDERTHORPE ROAD<br />BRIDLINGTON<br /><small>OPEN IN GOOGLE MAPS ↗</small></a><div className="social-row"><a href="https://www.instagram.com/brewandbakebrid" target="_blank" rel="noreferrer"><Instagram size={17} /> @brewandbakebrid</a><span>Follow for today's bakes</span></div></div>
         </section>
       </main>
       <footer><div className="brand">brew <span>&</span> bake</div><p>Fresh bakes · good coffee · Bridlington</p><p>© {new Date().getFullYear()} Brew & Bake</p></footer>
