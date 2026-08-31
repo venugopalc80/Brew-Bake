@@ -4,10 +4,10 @@ import { ArrowRight, Instagram, MapPin, Phone, Clock3, Sparkles } from 'lucide-r
 import './styles.css';
 
 const menu = [
-  { title: 'Coffee', text: 'Espresso, silky lattes, cappuccinos & iced favourites', icon: '☕' },
-  { title: 'Matcha', text: 'Bright, creamy matcha made for slow mornings', icon: '🍵' },
-  { title: 'Açai + Smoothies', text: 'Colourful bowls and blends packed with flavour', icon: '🫐' },
-  { title: 'Bakes + Cakes', text: 'Freshly baked treats for everyday moments and celebrations', icon: '🍰' },
+  { title: 'Coffee', text: 'Coffee favourites and iced drinks for your morning stop.', icon: '☕' },
+  { title: 'Matcha', text: 'Creamy matcha drinks for a slower, greener kind of pick-me-up.', icon: '🍵' },
+  { title: 'Açai + Smoothies', text: 'Colourful bowls and refreshing blends made for feel-good breaks.', icon: '🫐' },
+  { title: 'Cakes + Bakes', text: 'Fresh treats, cakes and bakery favourites for everyday moments and celebrations.', icon: '🍰' },
 ];
 
 const breadCards = [
@@ -17,10 +17,20 @@ const breadCards = [
   ['🇬🇧', 'Britain', 'Cosy bakery staples'],
 ];
 
+const hours = [
+  ['Monday', '6:00am – 4:00pm'],
+  ['Tuesday', '6:00am – 4:00pm'],
+  ['Wednesday', '6:00am – 4:00pm'],
+  ['Thursday', '6:00am – 4:00pm'],
+  ['Friday', '6:00am – 4:00pm'],
+  ['Saturday', '6:00am – 4:00pm'],
+  ['Sunday', '8:00am – 3:00pm'],
+];
+
 function App() {
   return (
     <div className="site-shell">
-      <div className="topbar">Fresh bakes. Good coffee. A little something for everyone.</div>
+      <div className="topbar">Fresh bakes · good coffee · Bridlington</div>
 
       <header className="nav">
         <a className="brand" href="#home">brew <span>&</span> bake</a>
@@ -30,7 +40,7 @@ function App() {
           <a href="#about">Our Story</a>
           <a href="#visit">Visit Us</a>
         </nav>
-        <a className="nav-cta" href="#contact">Order / Enquire <ArrowRight size={16} /></a>
+        <a className="nav-cta" href="#contact">Cake enquiry <ArrowRight size={16} /></a>
       </header>
 
       <main>
@@ -38,17 +48,17 @@ function App() {
           <div className="hero-copy">
             <p className="eyebrow"><Sparkles size={15} /> BAKEHOUSE + COFFEE SHOP</p>
             <h1>Come for the coffee.<br /><em>Stay for the bake.</em></h1>
-            <p className="hero-lede">A warm Bridlington spot for proper coffee, matcha, açai bowls, sweet treats and breads inspired by around the world.</p>
+            <p className="hero-lede">Coffee, matcha, frappes, açai and smoothie bowls, cakes and breads of the world, all from 17 Hilderthorpe Road in Bridlington.</p>
             <div className="hero-actions">
               <a className="button button-dark" href="#menu">Explore the menu <ArrowRight size={18} /></a>
               <a className="text-link" href="#visit">Find us in Bridlington</a>
             </div>
             <div className="hero-meta">
               <span><MapPin size={16} /> 17 Hilderthorpe Road, Bridlington</span>
-              <span><Clock3 size={16} /> Open daily · check socials for hours</span>
+              <span><Clock3 size={16} /> Mon–Sat 6am–4pm · Sun 8am–3pm</span>
             </div>
           </div>
-          <div className="hero-art" aria-label="Baked goods and coffee feature image placeholder">
+          <div className="hero-art" aria-label="Brew & Bake bakery feature image placeholder">
             <div className="image-placeholder main-photo">Brew & Bake<br /><small>signature bakes + coffee</small></div>
             <div className="stamp">MADE<br />WITH<br />LOVE</div>
           </div>
@@ -58,7 +68,7 @@ function App() {
           <div className="section-heading">
             <p className="eyebrow">WHAT'S ON THE COUNTER</p>
             <h2>Something for every kind of craving.</h2>
-            <p>From first coffee to afternoon treat, build your own little ritual.</p>
+            <p>From your first coffee to an afternoon treat, find something worth coming back for.</p>
           </div>
           <div className="menu-grid">
             {menu.map((item) => (
@@ -66,7 +76,7 @@ function App() {
                 <div className="menu-icon">{item.icon}</div>
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
-                <a href="#contact">See options <ArrowRight size={15} /></a>
+                <a href="#contact">Ask about today's options <ArrowRight size={15} /></a>
               </article>
             ))}
           </div>
@@ -76,7 +86,7 @@ function App() {
           <div className="world-copy">
             <p className="eyebrow light">BREADS OF THE WORLD</p>
             <h2>A little taste of somewhere else.</h2>
-            <p>Our bakes take inspiration from bakery counters around the world, brought together in one friendly corner of Bridlington.</p>
+            <p>One of Brew & Bake's standout ideas: breads inspired by bakery counters from around the world, brought together in Bridlington.</p>
             <a className="button button-light" href="#contact">Ask about today's bakes <ArrowRight size={17} /></a>
           </div>
           <div className="bread-grid">
@@ -91,11 +101,11 @@ function App() {
         <section id="about" className="split section">
           <div className="image-placeholder story-photo">THE STORY<br /><small>from the bakehouse</small></div>
           <div className="split-copy">
-            <p className="eyebrow">OUR STORY</p>
-            <h2>Baked with personality, served with a smile.</h2>
-            <p>Brew & Bake is the kind of place you can drop into for a quick coffee, stay for a bowl, or pick up something special for the people you love.</p>
-            <p>Expect a relaxed bakehouse feel, plenty of choice, and a menu that moves with what looks too good not to make.</p>
-            <a className="text-link" href="#contact">Want to know what's fresh today? <ArrowRight size={17} /></a>
+            <p className="eyebrow">BREW + BAKE</p>
+            <h2>A little more than a coffee stop.</h2>
+            <p>Brew & Bake brings together a bakehouse feel with coffee, matcha, frappes, açai and smoothie bowls, cakes and breads inspired by around the world.</p>
+            <p>Whether you're grabbing something on the go or settling in for a treat, the menu is built around good things made to be enjoyed.</p>
+            <a className="text-link" href="#contact">Ask about cakes & celebrations <ArrowRight size={17} /></a>
           </div>
         </section>
 
@@ -103,7 +113,7 @@ function App() {
           <div>
             <p className="eyebrow">CAKES + CELEBRATIONS</p>
             <h2>Planning something worth a slice?</h2>
-            <p>Tell us what you're celebrating and we'll help you find the right cake, bake or spread for the occasion.</p>
+            <p>Tell Brew & Bake what you're celebrating and what you have in mind. This form is designed to turn cake interest into a straightforward enquiry.</p>
           </div>
           <form className="enquiry-form" onSubmit={(e) => e.preventDefault()}>
             <input aria-label="Name" placeholder="Your name" />
@@ -116,15 +126,19 @@ function App() {
         <section id="visit" className="visit section-dark">
           <div>
             <p className="eyebrow light">COME SAY HELLO</p>
-            <h2>17 Hilderthorpe Road,<br />Bridlington YO15 3HY</h2>
+            <h2>17 Hilderthorpe Road,<br />Bridlington YO15 3AY</h2>
             <div className="visit-links">
-              <span><MapPin size={17} /> Bridlington, East Yorkshire</span>
-              <span><Phone size={17} /> Call or message via social</span>
+              <span><MapPin size={17} /> East Yorkshire</span>
+              <a href="tel:+447949312193"><Phone size={17} /> 07949 312193</a>
+            </div>
+            <div className="hours">
+              <div className="hours-title"><Clock3 size={17} /> Opening hours</div>
+              {hours.map(([day, time]) => <div className="hours-row" key={day}><span>{day}</span><span>{time}</span></div>)}
             </div>
           </div>
           <div className="visit-card">
-            <div className="map-placeholder">MAP / LOCATION</div>
-            <div className="social-row"><a href="#contact"><Instagram size={17} /> @brewandbakebrid</a><span>Follow for today's bakes</span></div>
+            <div className="map-placeholder">17 HILD ERTHORPE ROAD<br />BRIDLINGTON</div>
+            <div className="social-row"><a href="https://www.instagram.com/brewandbakebrid" target="_blank" rel="noreferrer"><Instagram size={17} /> @brewandbakebrid</a><span>Follow for today's bakes</span></div>
           </div>
         </section>
       </main>
