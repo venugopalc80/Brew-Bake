@@ -1,6 +1,6 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import { ArrowRight, Instagram, MapPin, Phone, Clock3, Sparkles, Star } from 'lucide-react';
+import { ArrowRight, MapPin, Phone, Clock3, Sparkles, Star } from 'lucide-react';
 import './styles.css';
 
 const menu = [
@@ -21,6 +21,16 @@ const hours = [
   ['Monday', '6:00am – 4:00pm'], ['Tuesday', '6:00am – 4:00pm'], ['Wednesday', '6:00am – 4:00pm'],
   ['Thursday', '6:00am – 4:00pm'], ['Friday', '6:00am – 4:00pm'], ['Saturday', '6:00am – 4:00pm'], ['Sunday', '8:00am – 3:00pm'],
 ];
+
+function InstagramMark({ size = 17 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
 
 function App() {
   return (
@@ -70,7 +80,7 @@ function App() {
 
         <section id="visit" className="visit section-dark">
           <div><p className="eyebrow light">COME SAY HELLO</p><h2>17 Hilderthorpe Road,<br />Bridlington YO15 3AY</h2><div className="visit-links"><span><MapPin size={17} /> East Yorkshire</span><a href="tel:+447949312193"><Phone size={17} /> 07949 312193</a></div><div className="hours"><div className="hours-title"><Clock3 size={17} /> Opening hours</div>{hours.map(([day, time]) => <div className="hours-row" key={day}><span>{day}</span><span>{time}</span></div>)}</div></div>
-          <div className="visit-card"><a className="map-placeholder" href="https://www.google.com/maps/search/?api=1&query=17+Hilderthorpe+Road%2C+Bridlington%2C+YO15+3AY" target="_blank" rel="noreferrer">17 HILDERTHORPE ROAD<br />BRIDLINGTON<br /><small>OPEN IN GOOGLE MAPS ↗</small></a><div className="social-row"><a href="https://www.instagram.com/brewandbakebrid" target="_blank" rel="noreferrer"><Instagram size={17} /> @brewandbakebrid</a><span>Follow for today's bakes</span></div></div>
+          <div className="visit-card"><a className="map-placeholder" href="https://www.google.com/maps/search/?api=1&query=17+Hilderthorpe+Road%2C+Bridlington%2C+YO15+3AY" target="_blank" rel="noreferrer">17 HILDERTHORPE ROAD<br />BRIDLINGTON<br /><small>OPEN IN GOOGLE MAPS ↗</small></a><div className="social-row"><a href="https://www.instagram.com/brewandbakebrid" target="_blank" rel="noreferrer"><InstagramMark size={17} /> @brewandbakebrid</a><span>Follow for today's bakes</span></div></div>
         </section>
       </main>
       <footer><div className="brand">brew <span>&</span> bake</div><p>Fresh bakes · good coffee · Bridlington</p><p>© {new Date().getFullYear()} Brew & Bake</p></footer>
